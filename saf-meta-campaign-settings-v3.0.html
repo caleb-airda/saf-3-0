@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAF — Meta Campaign Settings | Airda Group</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',-apple-system,sans-serif;background:#f5f5f5;color:#1a1a1a;padding:40px 24px}
+  .container{max-width:1100px;margin:0 auto}
+  .header{text-align:center;margin-bottom:32px}
+  .badge{display:inline-block;background:#CC0000;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:4px;letter-spacing:.5px;margin-bottom:12px}
+  .header h1{font-size:28px;font-weight:800;color:#CC0000;margin-bottom:6px;letter-spacing:-.5px}
+  .header p{font-size:14px;color:#666;line-height:1.5}
+
+  .tabs{display:flex;gap:4px;margin-bottom:0;flex-wrap:wrap;padding:0 4px}
+  .tab{padding:10px 16px;font-size:12px;font-weight:600;color:#888;background:#e8e8e8;border:1px solid #d0d0d0;border-bottom:none;border-radius:8px 8px 0 0;cursor:pointer;transition:all .2s}
+  .tab:hover{color:#555;background:#eee}
+  .tab.active{color:#111;background:#fff;border-color:#ccc}
+  .tab[data-tab="campaign"].active{border-top:2px solid #4f46e5}
+  .tab[data-tab="adset"].active{border-top:2px solid #0d9488}
+  .tab[data-tab="ad"].active{border-top:2px solid #d97706}
+  .tab[data-tab="scaling"].active{border-top:2px solid #7c3aed}
+  .tab[data-tab="naming"].active{border-top:2px solid #ea580c}
+  .tab[data-tab="retention"].active{border-top:2px solid #059669}
+  .tab[data-tab="cadence"].active{border-top:2px solid #0369a1}
+  .tab[data-tab="checklist"].active{border-top:2px solid #CC0000}
+  .tab-content{display:none;background:#fff;border:1px solid #ccc;border-radius:0 8px 8px 8px;padding:0;overflow:hidden}
+  .tab-content.active{display:block}
+
+  .card{background:#fafafa;border:1px solid #e0e0e0;border-radius:12px;overflow:hidden;margin:0 24px 24px}
+  .card-header{padding:20px 20px 12px;border-bottom:1px solid #e0e0e0;border-top:3px solid #CC0000;background:#fef2f2}
+  .card-header.teal{border-top-color:#0d9488;background:#f0fdfa}
+  .card-header.amber{border-top-color:#d97706;background:#fffbeb}
+  .card-header.indigo{border-top-color:#4f46e5;background:#eef2ff}
+  .card-header.purple{border-top-color:#7c3aed;background:#f5f3ff}
+  .card-header.orange{border-top-color:#ea580c;background:#fff7ed}
+  .card-header h2{font-size:18px;font-weight:800;color:#111;letter-spacing:-.5px}
+  .card-header .subtitle{font-size:12px;color:#888;margin-top:4px;line-height:1.4}
+
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{text-align:left;padding:8px 14px;font-size:10px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;background:#f0f0f0;border-bottom:1px solid #e0e0e0}
+  td{padding:8px 14px;border-bottom:1px solid #f0f0f0;font-variant-numeric:tabular-nums;color:#333}
+  tr:hover{background:#f8f8f8}
+
+  .notes{background:#fafafa;border:1px solid #e0e0e0;border-radius:12px;padding:24px;margin:0 24px 24px}
+  .notes h3{font-size:14px;font-weight:700;color:#111;margin-bottom:14px}
+  .note-item{background:#f0fdfa;border:1px solid #99f6e4;border-left:3px solid #0d9488;padding:8px 14px;border-radius:0 8px 8px 0;font-size:12px;color:#555;line-height:1.6;margin-bottom:8px}
+  .note-item:last-child{margin-bottom:0}
+  .note-item strong{color:#111}
+  .note-item.warn{background:#fef2f2;border-color:#fecaca;border-left-color:#CC0000}
+  .note-item.amber{background:#fffbeb;border-color:#fcd34d;border-left-color:#d97706}
+  .note-item.purple{background:#f5f3ff;border-color:#c4b5fd;border-left-color:#7c3aed}
+
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0 24px 24px}
+  .stat-box{background:#fafafa;border:1px solid #e0e0e0;border-radius:12px;padding:16px;text-align:center;border-top:3px solid #e0e0e0}
+  .stat-box.red{border-top-color:#CC0000;background:#fef2f2;border-color:#fecaca}
+  .stat-box.teal{border-top-color:#0d9488;background:#f0fdfa;border-color:#99f6e4}
+  .stat-box.amber{border-top-color:#d97706;background:#fffbeb;border-color:#fcd34d}
+  .stat-box.indigo{border-top-color:#4f46e5;background:#eef2ff;border-color:#c7d2fe}
+  .stat-box.purple{border-top-color:#7c3aed;background:#f5f3ff;border-color:#c4b5fd}
+  .stat-label{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+  .stat-value{font-size:24px;font-weight:800;color:#111}
+  .stat-sub{font-size:11px;color:#aaa;margin-top:4px}
+
+  .highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 24px 24px}
+  .highlight-box{border-radius:12px;padding:20px;border:1px solid #e0e0e0}
+  .highlight-box.teal-box{background:#f0fdfa;border-color:#99f6e4;border-top:3px solid #0d9488}
+  .highlight-box.red-box{background:#fef2f2;border-color:#fecaca;border-top:3px solid #CC0000}
+  .highlight-box.amber-box{background:#fffbeb;border-color:#fcd34d;border-top:3px solid #d97706}
+  .highlight-box.indigo-box{background:#eef2ff;border-color:#c7d2fe;border-top:3px solid #4f46e5}
+  .highlight-box.purple-box{background:#f5f3ff;border-color:#c4b5fd;border-top:3px solid #7c3aed}
+  .highlight-box h3{font-size:15px;font-weight:800;color:#111;margin-bottom:6px}
+  .highlight-box p{font-size:12px;color:#666;line-height:1.5}
+
+  .on-tag{display:inline-block;background:#ecfdf5;color:#059669;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;border:1px solid #a7f3d0;letter-spacing:.3px}
+  .off-tag{display:inline-block;background:#fef2f2;color:#CC0000;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;border:1px solid #fecaca;letter-spacing:.3px}
+  .neutral-tag{display:inline-block;background:#fffbeb;color:#92400e;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;border:1px solid #fcd34d;letter-spacing:.3px}
+  .purple-tag{display:inline-block;background:#f5f3ff;color:#7c3aed;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;border:1px solid #c4b5fd;letter-spacing:.3px}
+
+  .pill-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600}
+  .pill-on{background:#ecfdf5;color:#059669;border:1px solid #a7f3d0}
+  .pill-off{background:#fef2f2;color:#CC0000;border:1px solid #fecaca;text-decoration:line-through;opacity:.6}
+  .pill-platform{background:#f0fdfa;color:#0d9488;border:1px solid #99f6e4}
+  .pill-platform-off{background:#fef2f2;color:#CC0000;border:1px solid #fecaca;text-decoration:line-through;opacity:.6}
+
+  .section-spacer{height:16px}
+
+  .level-tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;letter-spacing:.4px;vertical-align:middle;margin-left:6px}
+  .level-campaign{background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe}
+  .level-adset{background:#f0fdfa;color:#0d9488;border:1px solid #99f6e4}
+  .level-ad{background:#fffbeb;color:#92400e;border:1px solid #fcd34d}
+  .level-scaling{background:#f5f3ff;color:#7c3aed;border:1px solid #c4b5fd}
+
+  .param-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 18px;margin-bottom:10px;font-family:'SF Mono',SFMono-Regular,Consolas,monospace}
+  .param-label{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;font-family:'Inter',sans-serif}
+  .param-value{font-size:14px;font-weight:700;color:#111;word-break:break-all}
+  .param-dynamic{color:#d97706;font-weight:700}
+  .param-desc{font-size:11px;color:#888;margin-top:4px;font-family:'Inter',sans-serif}
+
+  .checklist{margin:0 24px 24px;background:#fafafa;border:1px solid #e0e0e0;border-radius:12px;padding:20px 24px}
+  .checklist h3{font-size:14px;font-weight:700;color:#111;margin-bottom:14px}
+  .check-item{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13px;color:#333;border-bottom:1px solid #f0f0f0}
+  .check-item:last-child{border-bottom:none}
+  .check-box{width:18px;height:18px;border:2px solid #ccc;border-radius:4px;flex-shrink:0;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;user-select:none}
+  .check-box:hover{border-color:#0d9488;background:#f0fdfa}
+  .check-item.checked .check-box{background:#059669;border-color:#059669;color:#fff}
+  .check-item.checked{color:#999;text-decoration:line-through}
+  .checklist-progress{height:4px;background:#e0e0e0;border-radius:2px;margin-bottom:16px;overflow:hidden}
+  .checklist-progress-bar{height:100%;background:#059669;border-radius:2px;transition:width .3s ease}
+  .checklist-count{font-size:12px;color:#888;margin-bottom:8px;font-weight:600}
+  .reset-btn{display:inline-block;font-size:11px;font-weight:600;color:#CC0000;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:6px 14px;cursor:pointer;transition:all .15s;margin-top:12px}
+  .reset-btn:hover{background:#fecaca}
+
+
+  /* Lifecycle Diagram */
+  .lifecycle{margin:0 24px 24px;padding:0}
+  .lifecycle-phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;position:relative}
+  .lifecycle-phase{padding:20px;text-align:center;position:relative}
+  .lifecycle-phase:not(:last-child)::after{content:'';position:absolute;right:0;top:30%;height:40%;width:2px;background:#e0e0e0}
+  .phase-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:22px;font-weight:800}
+  .phase-icon.test{background:#eef2ff;border:2px solid #4f46e5;color:#4f46e5}
+  .phase-icon.kill{background:#fef2f2;border:2px solid #CC0000;color:#CC0000}
+  .phase-icon.scale{background:#ecfdf5;border:2px solid #059669;color:#059669}
+  .phase-title{font-size:14px;font-weight:800;color:#111;margin-bottom:4px}
+  .phase-desc{font-size:11px;color:#888;line-height:1.5}
+  .phase-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-size:20px;color:#ccc;z-index:2}
+
+
+  .excl-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .excl-pill{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:600}
+  .excl-minus{font-size:14px;font-weight:800;color:#CC0000}
+  .excl-type{background:#f0f0f0;color:#555;border:1px solid #d0d0d0}
+
+  /* Market comparison */
+  .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 24px 24px}
+  .market-card{border-radius:12px;padding:20px;border:1px solid #e0e0e0;background:#fafafa}
+  .market-card h4{font-size:15px;font-weight:800;color:#111;margin-bottom:4px}
+  .market-card .market-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .market-card.mysg{border-top:3px solid #0d9488}
+  .market-card.mysg .market-label{color:#0d9488}
+  .market-card.au{border-top:3px solid #d97706}
+  .market-card.au .market-label{color:#d97706}
+  .market-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:12px}
+  .market-row:last-child{border-bottom:none}
+  .market-row .label{color:#888}
+  .market-row .value{font-weight:700;color:#111}
+
+  /* Tree diagram */
+  .tree-mobile-vs,.tree-mobile-divider{display:none}
+  .tree{position:relative;max-width:700px;margin:0 auto}
+  .tree-level{display:flex;justify-content:center;gap:40px}
+  .tree-level-two{display:flex;justify-content:center;gap:60px}
+  .tree-node{text-align:center;padding:16px 20px;border-radius:12px;border:2px solid;min-width:160px;position:relative}
+  .tree-campaign{border-color:#4f46e5;background:#eef2ff}
+  .tree-adset-a{border-color:#4f46e5;background:#eef2ff}
+  .tree-adset-b{border-color:#0d9488;background:#f0fdfa}
+  .tree-ads-a{border-color:#d97706;background:#fffbeb;min-width:180px}
+  .tree-ads-b{border-color:#d97706;background:#fffbeb;min-width:180px}
+  .tree-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+  .tree-campaign .tree-tag{color:#4f46e5}
+  .tree-adset-a .tree-tag{color:#4f46e5}
+  .tree-adset-b .tree-tag{color:#0d9488}
+  .tree-ads-a .tree-tag,.tree-ads-b .tree-tag{color:#d97706}
+  .tree-title{font-size:18px;font-weight:800;color:#111}
+  .tree-meta{font-size:10px;color:#999;margin-top:2px}
+  .tree-connector{display:flex;flex-direction:column;align-items:center;padding:0}
+  .tree-line-down{width:2px;height:20px;background:#ccc;margin:0 auto}
+  .tree-line-down-sm{width:2px;height:16px;background:#ccc;margin:0 auto}
+  .tree-split{display:flex;align-items:flex-start;justify-content:center;position:relative;width:340px;height:20px}
+  .tree-split::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:280px;height:2px;background:#ccc}
+  .tree-branch-left,.tree-branch-right{width:2px;height:20px;background:#ccc;position:absolute;top:0}
+  .tree-branch-left{left:calc(50% - 140px)}
+  .tree-branch-right{right:calc(50% - 140px)}
+  .tree-ad-dots{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px;max-width:140px;margin-left:auto;margin-right:auto}
+  .ad-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .ad-dot.a{background:#818cf8}
+  .ad-dot.b{background:#5eead4}
+  .ad-dot.dim{opacity:.3}
+  .tree-vs-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #e0e0e0;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#888;z-index:5;margin-top:30px}
+
+  .footer{text-align:center;padding:24px;font-size:12px;color:#aaa}
+  .footer .airda{color:#CC0000;font-weight:700}
+
+  /* Table scroll wrapper */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .table-scroll table{min-width:480px}
+
+  /* ===== TABLET (768px) ===== */
+  @media(max-width:768px){
+    body{padding:24px 12px}
+    .header h1{font-size:22px}
+    .header p{font-size:12px}
+
+    /* Tabs: horizontal scroll instead of wrapping */
+    .tabs{gap:2px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+    .tab{padding:8px 12px;font-size:11px;white-space:nowrap;flex-shrink:0}
+
+    /* Cards & notes */
+    .card{margin:0 12px 16px}
+    .notes{margin:0 12px 16px;padding:16px}
+    .checklist{margin:0 12px 16px;padding:16px}
+
+    /* Grids */
+    .stat-row{grid-template-columns:1fr 1fr;gap:10px;margin:0 12px 16px}
+    .highlight-grid{grid-template-columns:1fr;gap:12px;margin:0 12px 16px}
+    .market-grid{grid-template-columns:1fr;gap:12px;margin:0 12px 16px}
+    .lifecycle-phases{grid-template-columns:1fr;gap:0}
+    .lifecycle-phase:not(:last-child)::after{display:none}
+
+    /* Tree diagram */
+    .tree-level-two{gap:20px}
+    .tree-node{min-width:120px;padding:12px 14px}
+    .tree-title{font-size:15px}
+    .tree-split{width:220px}
+    .tree-split::before{width:180px}
+    .tree-branch-left{left:calc(50% - 90px)}
+    .tree-branch-right{right:calc(50% - 90px)}
+    .tree-ads-a,.tree-ads-b{min-width:120px}
+    .tree-vs-badge{width:28px;height:28px;font-size:9px}
+
+    /* Param boxes */
+    .param-value{font-size:12px}
+    .param-box{padding:10px 14px}
+  }
+
+  /* ===== MOBILE (480px) ===== */
+  @media(max-width:480px){
+    body{padding:16px 8px}
+    .header h1{font-size:18px}
+    .header p{font-size:11px}
+    .badge{font-size:10px;padding:3px 8px}
+
+    /* Tabs: smaller */
+    .tab{padding:7px 10px;font-size:10px}
+
+    /* Cards & notes: tighter */
+    .card{margin:0 8px 12px;border-radius:8px}
+    .card-header{padding:14px 14px 10px}
+    .card-header h2{font-size:15px}
+    .card-header .subtitle{font-size:11px}
+    .notes{margin:0 8px 12px;padding:12px;border-radius:8px}
+    .note-item{font-size:11px;padding:6px 10px}
+    .checklist{margin:0 8px 12px;padding:12px;border-radius:8px}
+    .check-item{font-size:12px;gap:8px}
+
+    /* Stat grid: single column on small phones */
+    .stat-row{grid-template-columns:1fr;margin:0 8px 12px}
+    .stat-value{font-size:20px}
+    .highlight-grid{margin:0 8px 12px}
+    .highlight-box{padding:14px}
+    .highlight-box h3{font-size:13px}
+    .highlight-box p{font-size:11px}
+    .market-grid{margin:0 8px 12px}
+
+    /* Tables */
+    table{font-size:11px}
+    th{padding:6px 10px;font-size:9px}
+    td{padding:6px 10px}
+
+    /* Param boxes */
+    .param-value{font-size:11px;word-break:break-word}
+    .param-box{padding:8px 10px;margin-bottom:8px}
+    .param-label{font-size:10px}
+    .param-desc{font-size:10px}
+
+    /* Tree: mobile reflow — flatten + reorder so each variant is grouped */
+    .tree{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .tree-level,.tree-level-two,.tree-connector{display:contents}
+    .tree-node{min-width:90%;padding:10px 12px}
+    .tree-title{font-size:14px}
+    .tree-meta{font-size:9px}
+    .tree-ad-dots{max-width:120px}
+    .ad-dot{width:8px;height:8px}
+    /* Hide desktop-only elements */
+    .tree-split,.tree-branch-left,.tree-branch-right,.tree-vs-badge,.tree-line-down,.tree-line-down-sm,.tree-mobile-divider{display:none}
+    /* Reorder: Campaign → Ad Set A → Ads A → VS → Ad Set B → Ads B */
+    .tree-node.tree-campaign{order:1}
+    .tree-node.tree-adset-a{order:2}
+    .tree-node.tree-ads-a{order:3}
+    .tree-mobile-vs{order:4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#888;background:#fff;border:2px solid #e0e0e0;border-radius:50%;width:34px;height:34px}
+    .tree-node.tree-adset-b{order:5}
+    .tree-node.tree-ads-b{order:6}
+    /* Mobile: checklist items wrap cleanly */
+    .check-item{align-items:flex-start;line-height:1.5}
+    .check-box{margin-top:3px;flex-shrink:0}
+    /* Mobile: scroll hint on tables */
+    .table-scroll{position:relative}
+    .table-scroll::after{content:'Scroll \2192';display:block;text-align:right;font-size:9px;color:#aaa;padding:4px 8px 0}
+
+    /* Lifecycle */
+    .phase-icon{width:40px;height:40px;font-size:18px}
+    .phase-title{font-size:12px}
+    .phase-desc{font-size:10px}
+    .phase-arrow{display:none}
+
+    /* Pills */
+    .pill{padding:4px 10px;font-size:11px}
+    .pill-grid{gap:6px}
+
+    /* Code blocks */
+    code{word-break:break-all;font-size:10px}
+
+    /* Footer */
+    .footer{padding:16px;font-size:11px}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="badge">Airda Group &middot; SAF v3.0</div>
+    <h1 id="page-title">Meta Campaign Settings</h1>
+    <p id="page-subtitle">Scientific Advertising Framework &mdash; MYSG &amp; AU &mdash; April 2026</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="campaign" data-title="Campaign Level" data-subtitle="Campaign type, objective, structure, and budget optimization">Campaign</div>
+    <div class="tab" data-tab="adset" data-title="Ad Set Level" data-subtitle="Audiences, targeting, placements, devices, and delivery settings">Ad Set</div>
+    <div class="tab" data-tab="ad" data-title="Ad Level" data-subtitle="Creative formats, tracking, and URL parameters">Ad</div>
+    <div class="tab" data-tab="scaling" data-title="Scaling Rules" data-subtitle="Post-experiment protocol: test, kill, and scale">Scaling</div>
+    <div class="tab" data-tab="naming" data-title="Naming Convention" data-subtitle="How to name campaigns, ad sets, and ads consistently">Naming</div>
+    <div class="tab" data-tab="retention" data-title="Retention Timeline" data-subtitle="Email &times; WhatsApp &times; Meta Ads coordination for AC and WB audiences">Retention</div>
+    <div class="tab" data-tab="cadence" data-title="Weekly Cadence" data-subtitle="Launch rhythm, optimization days, and automation roadmap">Cadence</div>
+    <div class="tab" data-tab="checklist" data-title="Setup Checklist" data-subtitle="Run through this before launching any experiment">Checklist</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 1: CAMPAIGN LEVEL                                         -->
+  <!-- ============================================================ -->
+  <div class="tab-content active" id="tab-campaign">
+    <div class="section-spacer"></div>
+
+    <!-- 4 Campaign Types -->
+    <div class="card">
+      <div class="card-header indigo">
+        <h2>5 Campaign Types</h2>
+        <div class="subtitle">Every SAF experiment gets its own campaign. These are the 5 types we run. Each has different audience targeting (set at the ad set level).</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th style="width:70px">ID</th><th style="width:100px">Type</th><th>Who</th><th>Window</th><th>Excludes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:800;color:#0d9488;font-family:monospace;letter-spacing:0.5px">COLD</td>
+            <td style="font-weight:700;color:#0d9488">Cold</td>
+            <td>New audiences who haven't interacted with us</td>
+            <td>&mdash;</td>
+            <td>All Purchasers (180d) + Warm audiences + Hot audiences</td>
+          </tr>
+          <tr>
+            <td style="font-weight:800;color:#d97706;font-family:monospace;letter-spacing:0.5px">WARM</td>
+            <td style="font-weight:700;color:#d97706">Warm</td>
+            <td>Engaged with ads, profile, organic, or watched video ads (25%+)</td>
+            <td>180 days</td>
+            <td>All Purchasers (180d) + Hot audiences</td>
+          </tr>
+          <tr>
+            <td style="font-weight:800;color:#CC0000;font-family:monospace;letter-spacing:0.5px">HOT</td>
+            <td style="font-weight:700;color:#CC0000">Hot</td>
+            <td>Visited landing pages or website but didn't purchase</td>
+            <td>180 days</td>
+            <td>All Purchasers (180d)</td>
+          </tr>
+          <tr>
+            <td style="font-weight:800;color:#2563eb;font-family:monospace;letter-spacing:0.5px">AC</td>
+            <td style="font-weight:700;color:#2563eb">Active Customers (AC)</td>
+            <td>Purchased in the last 90 days. Bundles, cross-sells, subscriptions. No discounts.</td>
+            <td>90 days</td>
+            <td>None</td>
+          </tr>
+          <tr>
+            <td style="font-weight:800;color:#7c3aed;font-family:monospace;letter-spacing:0.5px">WB</td>
+            <td style="font-weight:700;color:#7c3aed">Win-Back (WB)</td>
+            <td>Purchased but not in the last 90 days. Discounts allowed. Synced with Klaviyo email flow.</td>
+            <td>91&ndash;180 days</td>
+            <td>None</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Audience Exclusion Logic</h3>
+      <div class="note-item"><strong>No redundancy between campaigns.</strong> Each person should only be in one campaign at a time. We cascade exclusions so higher-intent audiences are removed from lower-intent campaigns. Zero overlap.</div>
+      <div class="note-item"><strong>Cascade exclusion logic:</strong> Cold excludes Warm + Hot + All Purchasers (180d). Warm excludes Hot + All Purchasers (180d). Hot excludes All Purchasers (180d) only. This prevents bidding against yourself in the auction for the same person across two campaigns.</div>
+      <div class="note-item"><strong>AC and WB don't exclude each other.</strong> Their audience definitions are mutually exclusive by design: AC = CA Purchase 90d, WB = CA Purchase 180d minus CA Purchase 90d. No overlap possible.</div>
+      <div class="note-item purple"><strong>AC = no discounts. WB = discounts allowed.</strong> Active Customers (0-90d) get bundles, cross-sells, and subscription offers only. Win-Back (91-180d) gets 10-15% discount offers to reactivate. This protects margin during the organic repurchase window.</div>
+      <div class="note-item"><strong>Frequency caps:</strong> AC = 1-2x per week (light touch, they'll repurchase organically). WB = 2-3x per week (more urgency, they're drifting). Over-targeting AC risks ad fatigue before the organic repurchase cycle completes.</div>
+      <div class="note-item amber"><strong>For Cold campaigns with Advantage+ Audience ON:</strong> exclusions still work, but you MUST place them in the <strong>Audience Controls</strong> section, not in Suggestions. Controls are hard-enforced. Suggestions are not. If you put exclusions under Suggestions, Meta may still show ads to those audiences.</div>
+    </div>
+
+    <!-- Experiment Structure Tree -->
+    <div class="card">
+      <div class="card-header indigo">
+        <h2>Experiment Structure</h2>
+        <div class="subtitle">Every experiment follows the same structure. One campaign branches into two ad sets (Variant A vs. B), each with up to 20 ads.</div>
+      </div>
+      <div style="padding:32px 24px 24px">
+        <div class="tree">
+          <!-- Level 1: Campaign -->
+          <div class="tree-level">
+            <div class="tree-node tree-campaign">
+              <div class="tree-tag">CAMPAIGN</div>
+              <div class="tree-title">1 Experiment</div>
+              <div class="tree-meta">e.g. MY - COLD001 - Experiment - Hooks</div>
+            </div>
+          </div>
+          <!-- Connector down + split -->
+          <div class="tree-connector">
+            <div class="tree-line-down"></div>
+            <div class="tree-split">
+              <div class="tree-branch-left"></div>
+              <div class="tree-branch-right"></div>
+            </div>
+          </div>
+          <!-- Level 2: Ad Sets -->
+          <div class="tree-level tree-level-two">
+            <div class="tree-node tree-adset-a">
+              <div class="tree-tag">AD SET 1</div>
+              <div class="tree-title">Variant A</div>
+              <div class="tree-meta">Same budget as B</div>
+            </div>
+            <div class="tree-mobile-vs">VS</div>
+            <div class="tree-node tree-adset-b">
+              <div class="tree-tag">AD SET 2</div>
+              <div class="tree-title">Variant B</div>
+              <div class="tree-meta">Same budget as A</div>
+            </div>
+          </div>
+          <!-- Connectors down from each ad set -->
+          <div class="tree-level tree-level-two">
+            <div class="tree-line-down-sm"></div>
+            <div class="tree-line-down-sm"></div>
+          </div>
+          <!-- Level 3: Ads -->
+          <div class="tree-level tree-level-two">
+            <div class="tree-node tree-ads-a">
+              <div class="tree-tag">ADS</div>
+              <div class="tree-title">&le; 20 Ads</div>
+              <div class="tree-meta">Video, static, mixed</div>
+              <div class="tree-ad-dots">
+                <span class="ad-dot a"></span><span class="ad-dot a"></span><span class="ad-dot a"></span><span class="ad-dot a"></span><span class="ad-dot a"></span>
+                <span class="ad-dot a"></span><span class="ad-dot a"></span><span class="ad-dot a"></span><span class="ad-dot a"></span><span class="ad-dot a"></span>
+                <span class="ad-dot a dim"></span><span class="ad-dot a dim"></span><span class="ad-dot a dim"></span><span class="ad-dot a dim"></span><span class="ad-dot a dim"></span>
+                <span class="ad-dot a dim"></span><span class="ad-dot a dim"></span><span class="ad-dot a dim"></span><span class="ad-dot a dim"></span><span class="ad-dot a dim"></span>
+              </div>
+            </div>
+            <div class="tree-mobile-divider"></div>
+            <div class="tree-node tree-ads-b">
+              <div class="tree-tag">ADS</div>
+              <div class="tree-title">&le; 20 Ads</div>
+              <div class="tree-meta">Video, static, mixed</div>
+              <div class="tree-ad-dots">
+                <span class="ad-dot b"></span><span class="ad-dot b"></span><span class="ad-dot b"></span><span class="ad-dot b"></span><span class="ad-dot b"></span>
+                <span class="ad-dot b"></span><span class="ad-dot b"></span><span class="ad-dot b"></span><span class="ad-dot b"></span><span class="ad-dot b"></span>
+                <span class="ad-dot b dim"></span><span class="ad-dot b dim"></span><span class="ad-dot b dim"></span><span class="ad-dot b dim"></span><span class="ad-dot b dim"></span>
+                <span class="ad-dot b dim"></span><span class="ad-dot b dim"></span><span class="ad-dot b dim"></span><span class="ad-dot b dim"></span><span class="ad-dot b dim"></span>
+              </div>
+            </div>
+          </div>
+          <!-- VS badge -->
+          <div class="tree-vs-badge">VS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lifecycle: Test → Kill → Scale -->
+    <div class="card">
+      <div class="card-header purple">
+        <h2>Experiment Lifecycle</h2>
+        <div class="subtitle">Every experiment follows 3 phases: Test, Kill, Scale. Details in the Scaling Rules tab.</div>
+      </div>
+      <div style="padding:24px 0">
+        <div class="lifecycle-phases">
+          <div class="lifecycle-phase">
+            <div class="phase-icon test">1</div>
+            <div class="phase-title">Test</div>
+            <div class="phase-desc">Launch all ads at test budget. Run for 13 days minimum. Let Meta's algorithm learn and optimize delivery.</div>
+            <div class="phase-arrow">&rarr;</div>
+          </div>
+          <div class="lifecycle-phase">
+            <div class="phase-icon kill">2</div>
+            <div class="phase-title">Kill</div>
+            <div class="phase-desc">After 13 days, turn off underperformers. Kill any ad below 2.0&times; ROAS. Scale the rest.</div>
+            <div class="phase-arrow">&rarr;</div>
+          </div>
+          <div class="lifecycle-phase">
+            <div class="phase-icon scale">3</div>
+            <div class="phase-title">Scale</div>
+            <div class="phase-desc">Increase budget on surviving ads by +15% every 3 days. Stay within the original ad set. Hard cap at 5&times; test budget per ad. Kill during scaling if ROAS &lt; 2.0&times; in both last 14 and 7 days.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campaign-Level Settings -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Campaign-Level Settings</h2>
+        <div class="subtitle">These are the settings you configure when creating the campaign (before ad sets).</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Campaign Objective</td>
+            <td><span class="on-tag">SALES</span></td>
+            <td>We optimize for purchases, not traffic or engagement.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Budget Optimization</td>
+            <td><span class="off-tag">CBO OFF</span></td>
+            <td>We use ABO (ad set budgets), not CBO. ABO gives direct control over each variant's spend.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Campaign Start Time</td>
+            <td><span class="neutral-tag">12:01 AM</span></td>
+            <td>Account timezone. MYT (UTC+8) for MYSG. AEST for AU.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Key Rules</h3>
+      <div class="note-item"><strong>1 Experiment = 1 Campaign.</strong> Variant A and Variant B each get their own ad set. Never mix experiments in the same campaign.</div>
+      <div class="note-item"><strong>Up to 20 ads per ad set.</strong> Start lower if capacity is limited, but ideally launch all 20 together so the experiment is fair and objective.</div>
+      <div class="note-item"><strong>Scale by increasing ABO budget.</strong> Turn off losers, keep winners, increase the ad set budget. Do not duplicate winners into new ad sets or new campaigns.</div>
+      <div class="note-item amber"><strong>ABO only. Never CBO.</strong> This is non-negotiable across all 5 campaign types.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 2: AD SET LEVEL                                           -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-adset">
+    <div class="section-spacer"></div>
+
+    <!-- Conversion Settings (first thing to set) -->
+    <div class="card">
+      <div class="card-header indigo">
+        <h2>Conversion Settings</h2>
+        <div class="subtitle">First thing to configure at the ad set level. This tells Meta what you're optimizing for.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Setting</th><th>Value</th><th>Where in Ads Manager</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Conversion Location</td>
+            <td style="font-weight:600">Website</td>
+            <td>Ad Set &rarr; Conversion &rarr; Conversion Location</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Conversion Event</td>
+            <td><span class="on-tag">PURCHASE</span></td>
+            <td>Ad Set &rarr; Conversion &rarr; Conversion Event</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Pixel / Data Set</td>
+            <td style="font-weight:600">Meta Pixel (via WeTrack + CAPI)</td>
+            <td>Ad Set &rarr; Conversion &rarr; Pixel</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Attribution Window</td>
+            <td><strong>7-day click + 1-day view</strong></td>
+            <td>Ad Set &rarr; Conversion &rarr; Attribution Setting. Same across all 5 campaign types and all markets.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Pixel Clarification</h3>
+      <div class="note-item"><strong>We use the Meta Pixel, not a WeTrack pixel.</strong> WeTrack is the software that manages our Conversions API (CAPI) integration. The pixel itself is Meta's native pixel. WeTrack sends server-side events alongside the browser pixel for better attribution accuracy.</div>
+    </div>
+
+    <!-- Audiences -->
+    <div class="card">
+      <div class="card-header teal">
+        <h2>Audience Definitions</h2>
+        <div class="subtitle">Custom audiences for each campaign type. Use "All Purchasers 180d" as a single exclusion on Cold, Warm, and Hot campaigns.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Audience</th><th>Include (Custom Audiences)</th><th>Exclude</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:#0d9488">Cold</td>
+            <td>Broad / Advantage+ Audience (let Meta find them)</td>
+            <td style="color:#CC0000;font-weight:600">All Purchasers (180d)</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#d97706">Warm</td>
+            <td>All engagement audiences (see breakdown below)</td>
+            <td style="color:#CC0000;font-weight:600">All Purchasers (180d)</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#CC0000">Hot</td>
+            <td>Website visitors (180 days, no purchase)</td>
+            <td style="color:#CC0000;font-weight:600">All Purchasers (180d)</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#2563eb">Active Customers (AC)</td>
+            <td>CA Purchase 90 days</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#7c3aed">Win-Back (WB)</td>
+            <td>CA Purchase 180d <strong>minus</strong> CA Purchase 90d</td>
+            <td>&mdash;</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Warm Audience Breakdown -->
+    <div class="card">
+      <div class="card-header amber">
+        <h2>Warm Audience &mdash; Full Breakdown</h2>
+        <div class="subtitle">Combine all of these into one Warm custom audience. This captures every type of organic and paid platform engagement.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Source</th><th>Custom Audience Type</th><th>Window</th><th>Max Allowed</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Video Viewers</td>
+            <td>People who watched 25%+ of any video</td>
+            <td>180 days</td>
+            <td>365 days</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Instagram Engagers</td>
+            <td>Anyone who interacted with IG profile</td>
+            <td>180 days</td>
+            <td>365 days</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Facebook Page Engagers</td>
+            <td>Anyone who interacted with FB page</td>
+            <td>180 days</td>
+            <td>365 days</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Ad Engagers</td>
+            <td>People who engaged with any ad (likes, comments, shares, saves, clicks)</td>
+            <td>180 days</td>
+            <td>365 days</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Instant Experience</td>
+            <td>People who opened an Instant Experience</td>
+            <td>180 days</td>
+            <td>365 days</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Shopping Engagers</td>
+            <td>People who interacted with shop / catalog</td>
+            <td>180 days</td>
+            <td>365 days</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Why 25% Video View Threshold</h3>
+      <div class="note-item"><strong>25% is the sweet spot for warm audiences.</strong> It's high enough to filter out accidental views and scroll-throughs (which 3-second catches). But not so restrictive that you shrink the audience too much (like 75% or 95% would). Someone who watched a quarter of your video showed real interest.</div>
+      <div class="note-item"><strong>Available thresholds:</strong> 3 seconds, 10 seconds, 15 seconds (ThruPlay), 25%, 50%, 75%, 95%. We use 25% for Warm. If you ever need a "super warm" segment, 75%+ is there.</div>
+    </div>
+
+    <!-- Advantage+ Settings -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Advantage+ Settings</h2>
+        <div class="subtitle">Set at the ad set level. Cold gets broad discovery. Everything else uses precise manual targeting.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Setting</th><th>Cold</th><th>Warm</th><th>Hot</th><th>AC</th><th>WB</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Advantage+ Audience</td>
+            <td><span class="on-tag">ON</span></td>
+            <td><span class="off-tag">OFF</span></td>
+            <td><span class="off-tag">OFF</span></td>
+            <td><span class="off-tag">OFF</span></td>
+            <td><span class="off-tag">OFF</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Advantage+ Placements</td>
+            <td><span class="off-tag">OFF</span></td>
+            <td><span class="off-tag">OFF</span></td>
+            <td><span class="off-tag">OFF</span></td>
+            <td><span class="off-tag">OFF</span></td>
+            <td><span class="off-tag">OFF</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Critical: Advantage+ Audience Exclusions</h3>
+      <div class="note-item warn"><strong>For Cold campaigns: exclusions MUST go in Audience Controls, NOT Suggestions.</strong> When Advantage+ Audience is ON, Meta treats inputs differently. Controls are hard-enforced. Suggestions are just hints the algorithm can ignore. If you put your "All Purchasers 180d" exclusion under Suggestions instead of Controls, Meta may still show ads to those audiences and waste your acquisition budget.</div>
+    </div>
+
+    <div class="notes">
+      <h3>Age Controls</h3>
+      <div class="note-item"><strong>Cold (Advantage+ ON): no age restrictions.</strong> Let Meta's algorithm learn which age groups convert. Adding hard exclusions limits the algorithm's ability to optimize and find buyers.</div>
+      <div class="note-item"><strong>Warm / Hot / AC / WB (MYSG): exclude 18-24 and 65+.</strong> MYSG data shows these groups consistently underperform in CPP and ROAS. Set age range to 25-64 under Audience Controls for these 4 campaign types.</div>
+      <div class="note-item amber"><strong>AU: no age controls yet.</strong> AU audience data is still building. Don't apply MYSG patterns to AU. Revisit after AU has 2-3 experiment cycles of data.</div>
+    </div>
+
+    <!-- Platforms -->
+    <div class="card">
+      <div class="card-header teal">
+        <h2>Platforms</h2>
+        <div class="subtitle">Turn ON these 4 platforms. Audience Network is removed at the platform level.</div>
+      </div>
+      <div style="padding:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+        <div class="pill-grid">
+          <span class="pill pill-platform">Facebook</span>
+          <span class="pill pill-platform">Instagram</span>
+          <span class="pill pill-platform">Messenger</span>
+          <span class="pill pill-platform">Threads</span>
+          <span class="pill pill-platform-off">Audience Network</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placements -->
+    <div class="card">
+      <div class="card-header teal">
+        <h2>Placement Controls</h2>
+        <div class="subtitle">Everything ON except Apps &amp; Sites. Same across all 5 campaign types and all markets. Let the algorithm distribute budget.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Category</th><th>Placements</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Feeds</td>
+            <td>FB Feed, FB Profile Feed, IG Feed, IG Profile Feed, FB Marketplace, FB Right Column, IG Explore, IG Explore Home, FB Business Explore, Threads Feed, FB Notifications</td>
+            <td><span class="on-tag">ALL ON</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Stories, Status, Reels</td>
+            <td>IG Stories, FB Stories, Messenger Stories, IG Reels, FB Reels<br><span style="font-size:11px;color:#888">(WhatsApp Status: greyed out under Sales objective. Not available.)</span></td>
+            <td><span class="on-tag">ALL ON</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">In-Stream Ads for Reels</td>
+            <td>FB In-stream Reels, Ads on FB Reels</td>
+            <td><span class="on-tag">ALL ON</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Search Results</td>
+            <td>FB Search Results, IG Search Results</td>
+            <td><span class="on-tag">ALL ON</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Apps &amp; Sites</td>
+            <td>AN Native/Banner/Interstitial, AN Rewarded Videos</td>
+            <td><span class="off-tag">ALL OFF</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Why Apps &amp; Sites is OFF</h3>
+      <div class="note-item warn"><strong>60-70% click fraud.</strong> Only 25% of clicks become real website sessions. Users are forced to click ads to unlock game levels in apps. This poisons your pixel data with junk conversions.</div>
+    </div>
+
+    <!-- Additional Placement Settings -->
+    <div class="card">
+      <div class="card-header amber">
+        <h2>Additional Placement Settings</h2>
+        <div class="subtitle">Two more settings to confirm in Ads Manager at the ad set level.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Allow limited spend on excluded placements</td>
+            <td><span class="off-tag">UNCHECKED</span></td>
+            <td>This would leak 5% of budget back to Apps &amp; Sites. Defeats the purpose of turning it off.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Skippable Ads</td>
+            <td><span class="on-tag">INCLUDED</span></td>
+            <td>If someone watches past the skip point, that's real interest. Non-skippable inflates metrics with low intent.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Devices & OS -->
+    <div class="card">
+      <div class="card-header teal">
+        <h2>Devices &amp; Operating Systems</h2>
+        <div class="subtitle">Same across all campaign types and all markets.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Setting</th><th>Value</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Devices</td>
+            <td><span class="on-tag">ALL</span></td>
+            <td>30-50% of purchases involve cross-device. WeTrack + CAPI tracks this properly.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Operating Systems</td>
+            <td><span class="on-tag">ALL</span></td>
+            <td>iOS users have higher AOV. CAPI compensates for post-ATT tracking gaps.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 3: AD LEVEL                                               -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-ad">
+    <div class="section-spacer"></div>
+
+    <!-- Creative Format -->
+    <div class="card">
+      <div class="card-header amber">
+        <h2>Creative Format by Placement</h2>
+        <div class="subtitle">We test all formats: video, static, and mixed. Hundreds of creatives across experiments. Here's what works best where.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Placement Type</th><th>Best Format</th><th>Specs</th><th>Key Rule</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Reels (IG + FB)</td>
+            <td>Vertical Video</td>
+            <td>9:16 ratio</td>
+            <td>Strong hook in the first 1-3 seconds. This is where video shines.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Feed (IG + FB)</td>
+            <td>Static or Video</td>
+            <td>1:1 or 4:5 ratio</td>
+            <td>Static creative naturally serves more in Feed. Both work well.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Stories (IG + FB)</td>
+            <td>Fullscreen Vertical</td>
+            <td>9:16 ratio</td>
+            <td>Hook must land in under 2 seconds. High swipe-through rate.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">In-Stream Reels</td>
+            <td>Horizontal or Square</td>
+            <td>16:9 or 1:1, up to 10s</td>
+            <td>Plays before/during/after someone else's reel. Keep it short.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Search Results</td>
+            <td>Static or Video</td>
+            <td>1:1 preferred</td>
+            <td>User is searching. Show what they're looking for immediately.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Tracking & URL Parameters -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Tracking &mdash; URL Parameters</h2>
+        <div class="subtitle">Set at the ad level: Ad &rarr; Tracking &rarr; URL Parameters &rarr; Build a URL Parameter. Use dynamic parameters so Meta auto-fills the values.</div>
+      </div>
+      <div style="padding:20px">
+        <div class="param-box">
+          <div class="param-label">Campaign Source</div>
+          <div class="param-value"><span class="param-dynamic">{{site_source_name}}</span></div>
+          <div class="param-desc">Auto-fills with the platform name: "fb" for Facebook, "ig" for Instagram, etc.</div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Campaign Medium</div>
+          <div class="param-value"><span class="param-dynamic">{{placement}}</span></div>
+          <div class="param-desc">Auto-fills with the specific placement: "Facebook_Feed", "Instagram_Stories", "Instagram_Reels", etc.</div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Campaign Name</div>
+          <div class="param-value"><span class="param-dynamic">{{campaign.name}}</span></div>
+          <div class="param-desc">Auto-fills with your campaign name in Ads Manager. Links back to the specific SAF experiment.</div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Campaign Content</div>
+          <div class="param-value"><span class="param-dynamic">{{ad.name}}</span></div>
+          <div class="param-desc">Auto-fills with the ad name. With up to 20 ads per ad set, this lets you trace performance to the exact creative in GA4.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h3>URL Parameter Notes</h3>
+      <div class="note-item"><strong>Example URL:</strong> A click from Instagram Reels on campaign "MY - COLD010 - Experiment - Placements" with ad "COLD010 - A01 - VideoPainPoint" generates:<br><code style="font-size:11px;background:#f0f0f0;padding:4px 8px;border-radius:4px;margin-top:6px;display:inline-block;word-break:break-all">yoursite.com/lp?utm_source=ig&amp;utm_medium=Instagram_Reels&amp;utm_campaign=MY - COLD010 - Experiment - Placements&amp;utm_content=COLD010 - A01 - VideoPainPoint</code></div>
+      <div class="note-item"><strong>Copy-ready UTM string (paste into URL Parameters):</strong><br><code style="font-size:11px;background:#111;color:#4ade80;padding:8px 12px;border-radius:6px;margin-top:6px;display:block;word-break:break-all;user-select:all">utm_source={{site_source_name}}&amp;utm_medium={{placement}}&amp;utm_campaign={{campaign.name}}&amp;utm_content={{ad.name}}</code></div>
+      <div class="note-item"><strong>Use dynamic parameters, don't hardcode.</strong> The double curly braces <code>{{ }}</code> tell Meta to auto-fill. Set once per ad, works across all placements automatically.</div>
+      <div class="note-item warn"><strong>Apply to every ad.</strong> When you create or duplicate ads, always check that URL parameters are populated. Missing parameters = blind spots in analytics.</div>
+    </div>
+
+    <!-- Steps -->
+    <div class="card">
+      <div class="card-header indigo">
+        <h2>Where to Set URL Parameters in Ads Manager</h2>
+        <div class="subtitle">Step-by-step path to the URL parameter builder.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th style="width:50px">Step</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight:700;color:#4f46e5;text-align:center">1</td><td>Go to the <strong>Ad level</strong> (not Campaign, not Ad Set)</td></tr>
+          <tr><td style="font-weight:700;color:#4f46e5;text-align:center">2</td><td>Scroll to <strong>Tracking</strong> section</td></tr>
+          <tr><td style="font-weight:700;color:#4f46e5;text-align:center">3</td><td>Click <strong>URL Parameters</strong></td></tr>
+          <tr><td style="font-weight:700;color:#4f46e5;text-align:center">4</td><td>Click <strong>"Build a URL Parameter"</strong></td></tr>
+          <tr><td style="font-weight:700;color:#4f46e5;text-align:center">5</td><td>Fill in Source, Medium, Name, and Content using the dynamic parameters above</td></tr>
+          <tr><td style="font-weight:700;color:#4f46e5;text-align:center">6</td><td>Click <strong>Apply</strong></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 4: SCALING RULES                                          -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-scaling">
+    <div class="section-spacer"></div>
+
+    <!-- ROAS Threshold -->
+    <div class="stat-row">
+      <div class="stat-box purple">
+        <div class="stat-label">ROAS Threshold</div>
+        <div class="stat-value">2.0&times;</div>
+        <div class="stat-sub">Same across all markets</div>
+      </div>
+      <div class="stat-box teal">
+        <div class="stat-label">Test Window</div>
+        <div class="stat-value">13 Days</div>
+        <div class="stat-sub">Minimum before any decisions</div>
+      </div>
+      <div class="stat-box amber">
+        <div class="stat-label">Scale Increment</div>
+        <div class="stat-value">+15%</div>
+        <div class="stat-sub">Every 3 days</div>
+      </div>
+      <div class="stat-box red">
+        <div class="stat-label">Scale Cap</div>
+        <div class="stat-value">5&times;</div>
+        <div class="stat-sub">Max per ad vs test budget</div>
+      </div>
+    </div>
+
+    <!-- Learning Phase -->
+    <div class="notes">
+      <h3>What If an Ad Set Is Still in "Learning"?</h3>
+      <div class="note-item"><strong>Meta needs ~50 conversion events in 7 days to exit Learning.</strong> At test budgets, small audiences (especially Warm/Hot in AU) may not hit this threshold within 13 days. ROAS data from a Learning ad set is unreliable.</div>
+      <div class="note-item"><strong>If still in Learning after 13 days:</strong> Extend the test window by 7 more days (to 20 days total). If still in Learning at Day 20, kill the ad set. The audience pool is too small for this budget level.</div>
+      <div class="note-item amber"><strong>Do not increase budget to force exit.</strong> Inflating the budget distorts the test. The point of SAF is to find winners at test budget, then scale. If the audience can't generate 50 conversions in 20 days, consider consolidating into a broader audience instead.</div>
+    </div>
+
+    <!-- Kill Rules -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Kill Rules</h2>
+        <div class="subtitle">Evaluate each ad individually. Kill the ad, not the ad set. Two phases: post-experiment and during scaling.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Phase</th><th>Condition</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:#4f46e5" rowspan="2">After 13-Day Experiment</td>
+            <td style="font-weight:600;color:#111">Ad ROAS below 2.0&times;</td>
+            <td><span class="off-tag">KILL AD</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Ad ROAS at or above 2.0&times;</td>
+            <td><span class="on-tag">KEEP RUNNING</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#7c3aed" rowspan="2">During Scaling</td>
+            <td style="font-weight:600;color:#111">Ad ROAS below 2.0&times; in <strong>both</strong> last 14 days AND last 7 days</td>
+            <td><span class="off-tag">KILL AD</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Ad ROAS at or above 2.0&times; in either window</td>
+            <td><span class="on-tag">KEEP RUNNING</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Why Two Windows During Scaling</h3>
+      <div class="note-item"><strong>14-day window catches sustained underperformance.</strong> If an ad has been below 2.0&times; for 2 weeks straight, it's not coming back.</div>
+      <div class="note-item"><strong>7-day window catches recent drops.</strong> An ad might have strong 14-day numbers but tanked in the last week. Both windows failing together = clear kill signal.</div>
+      <div class="note-item amber"><strong>Both must fail.</strong> If the ad is below 2.0&times; in one window but above in the other, keep it running. Only kill when both the 14-day and 7-day ROAS are below threshold.</div>
+      <div class="note-item purple"><strong>Yellow flag for AC and WB:</strong> The 2.0&times; kill threshold is the same across all 5 types. But AC and WB are warmer audiences with lower acquisition costs. They should naturally hit 3.0&times;+. If AC or WB campaigns are hovering at 2.0-2.5&times;, investigate the creative strategy before scaling. Revisit thresholds after 2-3 experiment cycles with real data.</div>
+    </div>
+
+    <!-- Scaling Protocol -->
+    <div class="card">
+      <div class="card-header purple">
+        <h2>Scaling Protocol</h2>
+        <div class="subtitle">How to increase budget on winning ads. Always scale within the original ad set. Never move winners out.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Rule</th><th>Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:#111">Scale increment</td>
+            <td><strong>+15% every 3 days.</strong> Gradual increases prevent shocking Meta's algorithm. Bigger jumps reset the learning phase.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Hard cap per ad</td>
+            <td><strong>5&times; the test budget.</strong> MYSG: max S$50/ad/day. AU: max A$75/ad/day. Never exceed this without a manual review.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Budget formula</td>
+            <td><strong>Ad set daily budget = surviving ads &times; per-ad budget.</strong> The per-ad budget carries forward between checkpoints and scales independently. After a kill, reduce the ad set budget immediately, then scale from there.<br><br><em>Example (MYSG at S$10/ad):</em><br>Day 1: 20 ads &times; S$10 = S$200/day<br>Day 14: Kill 12, keep 8 &rarr; 8 &times; S$10 = S$80/day. Scale +15% &rarr; 8 &times; S$11.50 = S$92/day<br>Day 17: Kill 3, keep 5 at S$11.50 = S$57.50/day. Scale +15% &rarr; 5 &times; S$13.23 = S$66/day<br>Hard cap: S$50/ad &rarr; 5 survivors max = S$250/day</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">After killing ads</td>
+            <td><strong>Reduce ad set budget immediately.</strong> Same day, same moment you kill the ads. New budget = surviving ads &times; current per-ad spend. If you leave the old budget, Meta redistributes it all to survivors overnight = massive spike that shocks the algorithm.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">Where to scale</td>
+            <td><strong>Increase the ad set budget.</strong> Stay in the original ad set. Do not duplicate winners into new ad sets. Do not create new campaigns for winners.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:#111">When to pause scaling</td>
+            <td><strong>When ad ROAS drops below 2.0&times; in both the last 14 days and last 7 days.</strong> Roll back to the previous budget level and hold.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Market Comparison -->
+    <div style="margin:0 24px 10px;font-size:14px;font-weight:700;color:#111">Market Budget Comparison</div>
+    <div class="market-grid">
+      <div class="market-card mysg">
+        <div class="market-label">MYSG (S$ / SGD)</div>
+        <h4>Malaysia &amp; Singapore</h4>
+        <div class="market-row"><span class="label">Ad Account Currency</span><span class="value">S$ (SGD)</span></div>
+        <div class="market-row"><span class="label">Test Budget / Ad / Day</span><span class="value">S$10</span></div>
+        <div class="market-row"><span class="label">Scale Cap / Ad / Day</span><span class="value">S$50 (5&times;)</span></div>
+        <div class="market-row"><span class="label">Example: 20 ads at test budget</span><span class="value">S$200 / day <span style="font-weight:400;color:#888;font-size:11px">(20 &times; S$10)</span></span></div>
+        <div class="market-row"><span class="label">Example: 8 surviving at scale cap</span><span class="value">S$400 / day <span style="font-weight:400;color:#888;font-size:11px">(8 &times; S$50)</span></span></div>
+        <div class="market-row"><span class="label">Avg CPM (USD ref)</span><span class="value">MY $5.39 · SG $7.21</span></div>
+        <div class="market-row"><span class="label">Account Timezone</span><span class="value">MYT (UTC+8)</span></div>
+      </div>
+      <div class="market-card au">
+        <div class="market-label">AU (A$ / AUD)</div>
+        <h4>Australia</h4>
+        <div class="market-row"><span class="label">Ad Account Currency</span><span class="value">A$ (AUD)</span></div>
+        <div class="market-row"><span class="label">Test Budget / Ad / Day</span><span class="value">A$15</span></div>
+        <div class="market-row"><span class="label">Scale Cap / Ad / Day</span><span class="value">A$75 (5&times;)</span></div>
+        <div class="market-row"><span class="label">Example: 20 ads at test budget</span><span class="value">A$300 / day <span style="font-weight:400;color:#888;font-size:11px">(20 &times; A$15)</span></span></div>
+        <div class="market-row"><span class="label">Example: 8 surviving at scale cap</span><span class="value">A$600 / day <span style="font-weight:400;color:#888;font-size:11px">(8 &times; A$75)</span></span></div>
+        <div class="market-row"><span class="label">Avg CPM (USD ref)</span><span class="value">$11.63</span></div>
+        <div class="market-row"><span class="label">Account Timezone</span><span class="value">AEST</span></div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h3>Budget Notes</h3>
+      <div class="note-item"><strong>The 5&times; multiplier is the same for both markets.</strong> Only the base test budget differs (S$10 vs A$15) because CPMs are different.</div>
+      <div class="note-item"><strong>Ad set budget = surviving ads &times; spend per ad.</strong> As you kill underperformers, the ad set budget changes. MYSG example: 20 ads &times; S$10 = S$200/day. After killing 12, you have 8 ads at scale cap: 8 &times; S$50 = S$400/day. AU example: 20 ads &times; A$15 = A$300/day. 8 surviving at scale cap: 8 &times; A$75 = A$600/day.</div>
+      <div class="note-item amber"><strong>If ROAS drops below 2.0&times; after a budget increase:</strong> Roll back to the previous level immediately. Don't chase it. Hold and re-evaluate after 3 days.</div>
+    </div>
+
+    <!-- Never / Always for Scaling -->
+    <div class="highlight-grid">
+      <div class="highlight-box red-box">
+        <h3>Never Do When Scaling</h3>
+        <p>Never increase budget by more than 15% at once. Never duplicate winners into new ad sets. Never create new campaigns for winners. Never scale past 5&times; without manual review. Never ignore ROAS dropping below 2.0&times;.</p>
+      </div>
+      <div class="highlight-box purple-box">
+        <h3>Always Do When Scaling</h3>
+        <p>Always wait the full 13-day test window before decisions. Always kill individual ads, not entire ad sets. Always scale within the original ad set. Always use the budget formula (surviving ads &times; optimal spend). Always roll back if ROAS drops.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 5: NAMING CONVENTION                                      -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-naming">
+    <div class="section-spacer"></div>
+
+    <div class="notes">
+      <h3>Why Naming Matters</h3>
+      <div class="note-item"><strong>Your names flow into UTM tracking.</strong> The <code>{{campaign.name}}</code> and <code>{{ad.name}}</code> dynamic parameters pull directly from Ads Manager. Messy names = messy analytics. Consistent names = you can filter and compare experiments in GA4 instantly.</div>
+      <div class="note-item"><strong>The Campaign ID carries everywhere.</strong> The audience is baked into the ID (e.g. COLD001). Ad sets and ads use the same ID. When you scale, only the campaign name changes from Experiment to Scaling. Everything else stays identical.</div>
+    </div>
+
+    <!-- Campaign Naming -->
+    <div class="card">
+      <div class="card-header orange">
+        <h2>Campaign Name <span class="level-tag level-campaign">CAMPAIGN</span></h2>
+        <div class="subtitle">Format: Market - Campaign ID - Status - What You're Testing</div>
+      </div>
+      <div style="padding:20px">
+        <div class="param-box">
+          <div class="param-label">Formula</div>
+          <div class="param-value"><span class="param-dynamic">{Market}</span> - <span class="param-dynamic">{CampaignID}</span> - <span class="param-dynamic">{Experiment / Scaling}</span> - <span class="param-dynamic">{Test Variable}</span></div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Experiment Example</div>
+          <div class="param-value">MY - COLD001 - Experiment - Hooks</div>
+          <div class="param-desc">Malaysia, Cold audience, experiment #1, testing hooks</div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Scaling Example</div>
+          <div class="param-value">MY - COLD001 - Scaling - Hooks</div>
+          <div class="param-desc">Same ID, just flip Experiment to Scaling. Ad sets and ads stay the same.</div>
+        </div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Segment</th><th>Options</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:#ea580c">Market</td>
+            <td><strong>MY</strong> / <strong>SG</strong> / <strong>AU</strong></td>
+            <td>2-letter country code. Use the market the ad account targets.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#ea580c">Campaign ID</td>
+            <td><strong>COLD001</strong> / <strong>WARM005</strong> / <strong>HOT012</strong> / <strong>AC003</strong> / <strong>WB007</strong></td>
+            <td>Audience type + 3-digit number. Sequential. Never reuse. The audience is baked right into the ID.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#ea580c">Status</td>
+            <td><strong>Experiment</strong> / <strong>Scaling</strong></td>
+            <td>Only thing that changes when you scale. Everything else stays the same.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#ea580c">Test Variable</td>
+            <td><strong>Hooks</strong> / <strong>Placements</strong> / <strong>Audiences</strong> / <strong>Offers</strong> / <strong>Formats</strong> / etc.</td>
+            <td>What this experiment is testing. One word or short CamelCase phrase.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>More Campaign Name Examples</h3>
+      <div class="note-item"><strong>SG - WARM003 - Experiment - Hooks</strong> &mdash; Singapore, Warm retargeting, experiment #3, testing video hooks</div>
+      <div class="note-item"><strong>AU - COLD027 - Experiment - Offers</strong> &mdash; Australia, Cold prospecting, experiment #27, testing discount offers</div>
+      <div class="note-item"><strong>AU - COLD027 - Scaling - Offers</strong> &mdash; Same campaign scaled up. Only "Experiment" changed to "Scaling"</div>
+      <div class="note-item"><strong>MY - HOT015 - Experiment - Formats</strong> &mdash; Malaysia, Hot retargeting, experiment #15, testing video vs. static</div>
+      <div class="note-item"><strong>MY - AC002 - Experiment - BundleOffers</strong> &mdash; Malaysia, Active Customers, experiment #2, testing bundle cross-sell offers (no discounts)</div>
+      <div class="note-item"><strong>SG - WB001 - Experiment - WinbackHooks</strong> &mdash; Singapore, Win-Back, experiment #1, testing win-back creative hooks (discounts allowed)</div>
+    </div>
+
+    <!-- Ad Set Naming -->
+    <div class="card">
+      <div class="card-header teal">
+        <h2>Ad Set Name <span class="level-tag level-adset">AD SET</span></h2>
+        <div class="subtitle">Simplified: just Variant + Description. The campaign above already carries Market, ID, and Variable.</div>
+      </div>
+      <div style="padding:20px">
+        <div class="param-box">
+          <div class="param-label">Formula</div>
+          <div class="param-value"><span class="param-dynamic">{A/B}</span> - <span class="param-dynamic">{VariantDescription}</span></div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Example</div>
+          <div class="param-value">A - EmotionHook</div>
+          <div class="param-desc">Variant A tests emotion-based hooks</div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Example</div>
+          <div class="param-value">B - CuriosityHook</div>
+          <div class="param-desc">Variant B tests curiosity-based hooks</div>
+        </div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Segment</th><th>Options</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:#0d9488">Variant</td>
+            <td><strong>A</strong> / <strong>B</strong></td>
+            <td>Always A or B. SAF standard is 2 variants per experiment.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#0d9488">Description</td>
+            <td>Short label for what makes this variant unique</td>
+            <td>CamelCase, no spaces. Examples: EmotionHook, CuriosityHook, AllPlacements, FeedOnly</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Ad Naming -->
+    <div class="card">
+      <div class="card-header amber">
+        <h2>Ad Name <span class="level-tag level-ad">AD</span></h2>
+        <div class="subtitle">Format: Ad ID - Creator Code - Format - Description. This flows into {{ad.name}} UTM tracking.</div>
+      </div>
+      <div style="padding:20px">
+        <div class="param-box">
+          <div class="param-label">Formula</div>
+          <div class="param-value"><span class="param-dynamic">{AdID}</span> - <span class="param-dynamic">{CreatorCode}</span> - <span class="param-dynamic">{Format}</span> - <span class="param-dynamic">{Description}</span></div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Example</div>
+          <div class="param-value">A01 - TON - Vid - PainPoint</div>
+          <div class="param-desc">Variant A, first ad, by Tony, video format, pain point hook</div>
+        </div>
+        <div class="param-box">
+          <div class="param-label">Example</div>
+          <div class="param-value">B07 - ECC - Sta - Testimonial</div>
+          <div class="param-desc">Variant B, 7th ad, external content creator, static, testimonial</div>
+        </div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Segment</th><th>Options</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:#d97706">Ad ID</td>
+            <td><strong>A01</strong> - <strong>A20</strong> (Variant A)<br><strong>B01</strong> - <strong>B20</strong> (Variant B)</td>
+            <td>The A/B prefix tells you the variant. Sequential within each variant.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#d97706">Creator Code</td>
+            <td><strong>TON</strong> (Tony) / <strong>AIN</strong> (Ainin) / <strong>JOL</strong> (Jolie) / <strong>ECC</strong> (External)</td>
+            <td>First 3 letters of creator name. External creators all use ECC. Lets you filter performance by who made it.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#d97706">Format</td>
+            <td><strong>Vid</strong> / <strong>Sta</strong> / <strong>Car</strong> / <strong>UGC</strong></td>
+            <td>3-letter format code. Vid = video, Sta = static image, Car = carousel, UGC = user-generated content.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#d97706">Description</td>
+            <td><strong>PainPoint</strong> / <strong>Testimonial</strong> / <strong>BeforeAfter</strong> / <strong>Offer</strong></td>
+            <td>1-2 words. CamelCase. The hook or angle this creative uses.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Naming Rules</h3>
+      <div class="note-item"><strong>Spaced hyphens as separators everywhere:</strong> <code>MY - COLD001 - Experiment - Hooks</code>. Same style for campaigns, ad sets, and ads.</div>
+      <div class="note-item"><strong>Never reuse campaign IDs.</strong> Even if you kill an experiment, use the next number. COLD001 is COLD001 forever.</div>
+      <div class="note-item"><strong>CamelCase for descriptions:</strong> <code>PainPoint</code> not <code>Pain Point</code>. Keeps the name compact and avoids breaking the separator.</div>
+      <div class="note-item"><strong>No cascading names.</strong> Ad sets don't repeat the campaign name. Ads don't repeat the ad set name. Each level carries only what's unique to it. You can always see the parent in Ads Manager's hierarchy.</div>
+      <div class="note-item"><strong>Only the campaign name changes when you scale.</strong> Flip "Experiment" to "Scaling". Ad sets and ads stay identical. Zero renaming work.</div>
+      <div class="note-item amber"><strong>What GA4 sees:</strong> <code>utm_campaign=MY - COLD001 - Experiment - Hooks</code> and <code>utm_content=A01 - TON - Vid - PainPoint</code>. Between the two, you know market, audience, experiment, variant, creator, format, and hook.</div>
+    </div>
+
+    <!-- Full example -->
+    <div class="card">
+      <div class="card-header orange">
+        <h2>Full Example: One Experiment</h2>
+        <div class="subtitle">Here's how the naming flows from campaign down to individual ads.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Level</th><th>Name</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="level-tag level-campaign">CAMPAIGN</span></td>
+            <td style="font-weight:600">MY - COLD001 - Experiment - Hooks</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-adset">AD SET A</span></td>
+            <td style="font-weight:600">A - EmotionHook</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-adset">AD SET B</span></td>
+            <td style="font-weight:600">B - CuriosityHook</td>
+          </tr>
+          <tr style="border-top:2px solid #e0e0e0">
+            <td><span class="level-tag level-ad">AD</span></td>
+            <td style="font-weight:600">A01 - TON - Vid - PainPoint</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-ad">AD</span></td>
+            <td style="font-weight:600">A02 - AIN - Sta - Testimonial</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-ad">AD</span></td>
+            <td style="font-weight:600">A03 - ECC - UGC - BeforeAfter</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-ad">AD</span></td>
+            <td style="font-weight:600">B01 - TON - Vid - PainPoint</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-ad">AD</span></td>
+            <td style="font-weight:600">B02 - JOL - Sta - Offer</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Scaling example -->
+    <div class="card">
+      <div class="card-header teal">
+        <h2>After Scaling: Same Experiment</h2>
+        <div class="subtitle">Only the campaign name changes. Ad sets and ads stay exactly the same.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Level</th><th>Name</th><th>Changed?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="level-tag level-campaign">CAMPAIGN</span></td>
+            <td style="font-weight:600">MY - COLD001 - Scaling - Hooks</td>
+            <td style="color:#CC0000;font-weight:600">Yes &mdash; Experiment &rarr; Scaling</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-adset">AD SET</span></td>
+            <td style="font-weight:600">A - EmotionHook</td>
+            <td style="color:#059669;font-weight:600">No change</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-ad">AD</span></td>
+            <td style="font-weight:600">A01 - TON - Vid - PainPoint</td>
+            <td style="color:#059669;font-weight:600">No change</td>
+          </tr>
+          <tr>
+            <td><span class="level-tag level-ad">AD</span></td>
+            <td style="font-weight:600">A03 - ECC - UGC - BeforeAfter</td>
+            <td style="color:#059669;font-weight:600">No change</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 6: RETENTION TIMELINE                                     -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-retention">
+    <div class="section-spacer"></div>
+
+    <div class="notes">
+      <h3>How This Works</h3>
+      <div class="note-item"><strong>Email, WhatsApp, and Meta Ads work together.</strong> Each channel reinforces the same message. Meta mirrors the email, it doesn't duplicate it. If email says "10% off," the ad shows the same offer visually.</div>
+      <div class="note-item"><strong>AC (0-90d) = margin-protected window.</strong> No discounts on Meta or email. Education, bundles, cross-sells, and subscription offers only. 80%+ of organic repeaters convert in this window without any incentive.</div>
+      <div class="note-item purple"><strong>WB (91-180d) = win-back window.</strong> Discounts deployed (10-15%). Coordinated across all 3 channels. After 180d with no purchase, customer falls back to COLD.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="border-top-color:#059669;background:#ecfdf5">
+        <h2>Cross-Channel Retention Timeline</h2>
+        <div class="subtitle">One rhythm. Three channels. Email leads. WhatsApp reinforces selectively. Meta Ads provides ambient awareness.</div>
+      </div>
+      <div class="table-scroll"><table style="min-width:700px">
+        <thead>
+          <tr><th style="width:45px">Day</th><th style="width:90px">Phase</th><th>Email</th><th>WhatsApp</th><th style="width:200px">Meta Ads</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#eef2ff">
+            <td style="font-weight:700">14</td>
+            <td><span class="neutral-tag" style="background:#eef2ff;color:#4f46e5;border-color:#c7d2fe">NURTURE</span></td>
+            <td>Education: how to use Jolicare Cream, skincare tips</td>
+            <td>&mdash;</td>
+            <td rowspan="4" style="vertical-align:middle;font-size:11px;background:#eff6ff;border-left:3px solid #2563eb"><strong style="color:#2563eb">AC (0-90d):</strong> Education, UGC, bundles, cross-sells, subscriptions. No discounts.</td>
+          </tr>
+          <tr style="background:#ecfdf5">
+            <td style="font-weight:700">30</td>
+            <td><span class="on-tag">CONVERT</span></td>
+            <td>Subscription offer: "Never run out"</td>
+            <td style="font-weight:600;color:#059669">Subscription nudge</td>
+          </tr>
+          <tr style="background:#eef2ff">
+            <td style="font-weight:700">45</td>
+            <td><span class="neutral-tag" style="background:#eef2ff;color:#4f46e5;border-color:#c7d2fe">BRAND</span></td>
+            <td>Product spotlight: bestsellers, cross-sell</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr style="background:#fffbeb">
+            <td style="font-weight:700">60</td>
+            <td><span class="neutral-tag">SOFT</span></td>
+            <td>Bundle offer: Cream + Lotion, free shipping</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr style="background:#fef2f2">
+            <td style="font-weight:700">90</td>
+            <td><span class="off-tag">WINBACK</span></td>
+            <td>"We miss you" + 10% off + free shipping</td>
+            <td style="font-weight:600;color:#CC0000">10% off welcome back</td>
+            <td rowspan="5" style="vertical-align:middle;font-size:11px;background:#faf5ff;border-left:3px solid #7c3aed"><strong style="color:#7c3aed">WB (91-180d):</strong> Win-back offers, social proof, dynamic product ads. Discounts allowed.</td>
+          </tr>
+          <tr style="background:#ecfdf5">
+            <td style="font-weight:700">105</td>
+            <td><span class="on-tag">SUB RE-ENTRY</span></td>
+            <td>Subscribe &amp; save: 15% off every order + free shipping</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr style="background:#fef2f2">
+            <td style="font-weight:700">120</td>
+            <td><span class="off-tag">ESCALATION</span></td>
+            <td>15% off + free shipping (final discount)</td>
+            <td style="font-weight:600;color:#CC0000">15% off (high-value only)</td>
+          </tr>
+          <tr style="background:#fffbeb">
+            <td style="font-weight:700">150</td>
+            <td><span class="neutral-tag">ANGLE CHANGE</span></td>
+            <td>New hook: product quiz, free 15g cream with order</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr style="background:#eef2ff">
+            <td style="font-weight:700">165</td>
+            <td><span class="neutral-tag" style="background:#eef2ff;color:#4f46e5;border-color:#c7d2fe">EMPATHY</span></td>
+            <td>"How's your skin?" (personal, founder-signed)</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr style="background:#f5f5f5">
+            <td style="font-weight:700">180</td>
+            <td><span class="purple-tag">INTEL</span></td>
+            <td>Channel migration survey</td>
+            <td style="font-weight:600;color:#7c3aed">Survey link</td>
+            <td style="font-size:11px;background:#f5f5f5"><strong>Suppress.</strong> Stop all ad spend.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">180+</td>
+            <td style="color:#888">SUNSET</td>
+            <td style="color:#888">Quarterly only</td>
+            <td style="color:#888">&mdash;</td>
+            <td style="font-size:11px;color:#888">Back to COLD.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Key Rules</h3>
+      <div class="note-item"><strong>Day 0-90 = margin-protected.</strong> 80%+ of organic repeaters convert in this window without any discount (based on MY and SG repurchase data). Education, bundles, and subscriptions only.</div>
+      <div class="note-item"><strong>Day 90 = win-back trigger.</strong> The organic repurchase cycle is over. Now deploy discounts. This is where WB campaigns activate on Meta.</div>
+      <div class="note-item"><strong>WhatsApp: 4 touches max over 180 days.</strong> Day 30, 90, 120 (high-value only), and 180. Stays within Meta's safe delivery limits. Day 120 is conditional: only send to customers with 2+ prior orders.</div>
+      <div class="note-item amber"><strong>After 180 days, customer falls back to COLD.</strong> They're suppressed from all retention channels and re-enter the acquisition funnel. If they convert from a COLD campaign, they start the 180-day cycle fresh.</div>
+    </div>
+
+    <!-- Custom Audiences to Build -->
+    <div class="card">
+      <div class="card-header" style="border-top-color:#059669;background:#ecfdf5">
+        <h2>3 Custom Audiences to Build in Meta</h2>
+        <div class="subtitle">These are the only audiences you need. Synced from Shopify/Klaviyo.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th>Audience Name</th><th>Definition</th><th>Used For</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:#2563eb">CA Purchase 90d</td>
+            <td>All customers who purchased in the last 90 days</td>
+            <td>AC campaign targeting</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#111">All Purchasers 180d</td>
+            <td>All customers who purchased in the last 180 days</td>
+            <td>Exclusion on Cold, Warm, Hot campaigns</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#7c3aed">WB (Win-Back)</td>
+            <td>All Purchasers 180d <strong>minus</strong> CA Purchase 90d</td>
+            <td>WB campaign targeting</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 7: WEEKLY CADENCE                                         -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-cadence">
+    <div class="section-spacer"></div>
+
+    <div class="notes">
+      <h3>Why a Fixed Cadence</h3>
+      <div class="note-item"><strong>Predictable rhythm = fewer mistakes.</strong> The team knows exactly which days are for launching, which for reviewing, and which for content creation. No guessing.</div>
+    </div>
+
+    <!-- Weekly Schedule -->
+    <div class="card">
+      <div class="card-header" style="background:linear-gradient(135deg,#0369a1,#0284c7)">
+        <h2>Weekly Schedule</h2>
+        <div class="subtitle">All experiments launch on Monday. Reviews happen Wednesday and Friday. Content prep fills the rest.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th style="width:90px">Day</th><th>Focus</th><th>What Happens</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#eff6ff">
+            <td style="font-weight:700;color:#059669">Monday</td>
+            <td>Launch Day</td>
+            <td>New experiments go live at 00:01 AM. All ads in the ad set launch together. Run setup checklist before publishing.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#0369a1">Tuesday</td>
+            <td>Content Prep</td>
+            <td>Prepare creatives and copy for next experiments. Brief external creators. Coordinate with content team.</td>
+          </tr>
+          <tr style="background:#f0f9ff">
+            <td style="font-weight:700;color:#CC0000">Wednesday</td>
+            <td>Review &amp; Optimize</td>
+            <td>First review: 2 days of data from Monday launch. Review automation logs. Strategic decisions on running experiments.</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#0369a1">Thursday</td>
+            <td>Content Prep</td>
+            <td>Next batch of creatives. Build new ad sets. QC checklist for next Monday's launch.</td>
+          </tr>
+          <tr style="background:#f0f9ff">
+            <td style="font-weight:700;color:#CC0000">Friday</td>
+            <td>Review &amp; Optimize</td>
+            <td>Second review: 4 days of data. Review scaling ads. Strategic adjustments before weekend. Final prep for Monday launch.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>Why Wednesday &amp; Friday</h3>
+      <div class="note-item"><strong>3-2 day rhythm gives two strategic checkpoints per week.</strong> Wednesday review covers Mon-Wed data. Friday review covers Wed-Fri data. Clean split.</div>
+      <div class="note-item"><strong>Monday launches get a full week of data</strong> before the 13-day test window closes. Two complete weekends included in every test.</div>
+    </div>
+
+    <!-- Automation Roadmap -->
+    <div class="card">
+      <div class="card-header purple">
+        <h2>Automation Roadmap</h2>
+        <div class="subtitle">Kill/scale decisions should be automated. Humans review strategy, not numbers.</div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead>
+          <tr><th style="width:120px">What</th><th>How</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:#7c3aed">Kill Rule</td>
+            <td>Meta Automated Rule: If ad ROAS &lt; 2.0&times; in last 14d AND last 7d &rarr; pause ad. Runs daily.</td>
+            <td><span class="neutral-tag" style="background:#fff7ed;color:#ea580c;border-color:#fed7aa">To Set Up</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#7c3aed">Scale Rule</td>
+            <td>Meta Automated Rule: If ad ROAS &ge; 2.0&times; in last 3d AND spend &gt; threshold &rarr; increase ad set budget +15%. Runs every 3 days.</td>
+            <td><span class="neutral-tag" style="background:#fff7ed;color:#ea580c;border-color:#fed7aa">To Set Up</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#7c3aed">Budget Adjust</td>
+            <td>After kills, manually reduce ad set budget to surviving ads &times; per-ad budget. Then let scale rule take over.</td>
+            <td><span class="neutral-tag" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0">Manual for now</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#7c3aed">AI Agent (Future)</td>
+            <td>Custom AI agent via Meta Ads API to handle kill/scale/budget logic end-to-end. Replaces manual review entirely.</td>
+            <td><span class="neutral-tag" style="background:#f0f0f0;color:#888;border-color:#e0e0e0">Exploring</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="notes">
+      <h3>What Humans Still Do on Review Days</h3>
+      <div class="note-item"><strong>Strategic decisions, not number crunching.</strong> Should we launch a new experiment? Is creative fatigue setting in? Should we test a new audience? Should we adjust the ROAS threshold for a specific market?</div>
+      <div class="note-item"><strong>Review automation logs.</strong> Check what got killed, what got scaled. Spot anything the rules missed. Override if needed.</div>
+      <div class="note-item amber"><strong>Circuit breaker:</strong> If an ad is obviously bleeding money (ROAS below 0.5&times; after 7 days), kill it immediately. Don't wait for the next review day. This is the one exception to the Tuesday/Friday rhythm.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 8: SETUP CHECKLIST                                        -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-checklist">
+    <div class="section-spacer"></div>
+
+    <div class="notes">
+      <h3>Before You Launch</h3>
+      <div class="note-item"><strong>Run through this checklist every time you set up a new SAF experiment.</strong> These settings are locked. Same across MYSG and AU. Same across all 5 campaign types unless explicitly noted.</div>
+    </div>
+
+    <div id="checklist-status" style="margin:0 24px 16px">
+      <div class="checklist-count"><span id="checked-count">0</span> / <span id="total-count">0</span> completed</div>
+      <div class="checklist-progress"><div class="checklist-progress-bar" id="progress-bar" style="width:0%"></div></div>
+    </div>
+
+    <div class="checklist">
+      <h3>Campaign Level <span class="level-tag level-campaign">CAMPAIGN</span></h3>
+      <div class="check-item"><div class="check-box"></div> Campaign objective: <strong>Sales</strong></div>
+      <div class="check-item"><div class="check-box"></div> Campaign type correct (Cold / Warm / Hot / AC / WB)</div>
+      <div class="check-item"><div class="check-box"></div> Campaign Budget Optimization (CBO): <strong>OFF</strong></div>
+      <div class="check-item"><div class="check-box"></div> Start time: <strong>Monday 12:01 AM</strong> (account timezone)</div>
+    </div>
+
+    <div class="checklist">
+      <h3>Ad Set Level <span class="level-tag level-adset">AD SET</span></h3>
+      <div class="check-item"><div class="check-box"></div> 2 ad sets created (Variant A and Variant B)</div>
+      <div class="check-item"><div class="check-box"></div> ABO budget set per ad set</div>
+      <div class="check-item"><div class="check-box"></div> Correct custom audience selected for campaign type</div>
+      <div class="check-item"><div class="check-box"></div> Exclusion audiences added: Cold excludes Warm + Hot + All Purchasers 180d. Warm excludes Hot + All Purchasers 180d. Hot excludes All Purchasers 180d.</div>
+      <div class="check-item"><div class="check-box"></div> Advantage+ Audience: <strong>ON</strong> if Cold, <strong>OFF</strong> if Warm/Hot/AC/WB</div>
+      <div class="check-item"><div class="check-box"></div> Advantage+ Placements: <strong>OFF</strong></div>
+      <div class="check-item"><div class="check-box"></div> Platforms: Facebook, Instagram, Messenger, Threads (no Audience Network)</div>
+      <div class="check-item"><div class="check-box"></div> All placements ON except Apps &amp; Sites</div>
+      <div class="check-item"><div class="check-box"></div> "Allow limited spend on excluded placements": <strong>UNCHECKED</strong></div>
+      <div class="check-item"><div class="check-box"></div> Skippable Ads: <strong>Included</strong></div>
+      <div class="check-item"><div class="check-box"></div> Devices: <strong>All</strong></div>
+      <div class="check-item"><div class="check-box"></div> Operating Systems: <strong>All</strong></div>
+      <div class="check-item"><div class="check-box"></div> Conversion Location: <strong>Website</strong></div>
+      <div class="check-item"><div class="check-box"></div> Conversion Event: <strong>Purchase</strong></div>
+      <div class="check-item"><div class="check-box"></div> Pixel: <strong>Meta Pixel (via WeTrack + CAPI)</strong></div>
+      <div class="check-item"><div class="check-box"></div> Attribution Window: <strong>7-day click + 1-day view</strong></div>
+      <div class="check-item"><div class="check-box"></div> Age controls: Cold = no restriction. Warm/Hot/AC/WB (MYSG) = 25-64. AU = no restriction yet.</div>
+      <div class="check-item"><div class="check-box"></div> AC frequency cap: <strong>1-2x per week</strong></div>
+    </div>
+
+    <div class="checklist">
+      <h3>Ad Level <span class="level-tag level-ad">AD</span></h3>
+      <div class="check-item"><div class="check-box"></div> Ads loaded into ad sets (up to 20 each)</div>
+      <div class="check-item"><div class="check-box"></div> URL Parameters set on <strong>every</strong> ad</div>
+      <div class="check-item"><div class="check-box"></div> Source: <strong>{{site_source_name}}</strong></div>
+      <div class="check-item"><div class="check-box"></div> Medium: <strong>{{placement}}</strong></div>
+      <div class="check-item"><div class="check-box"></div> Name: <strong>{{campaign.name}}</strong></div>
+      <div class="check-item"><div class="check-box"></div> Content: <strong>{{ad.name}}</strong></div>
+    </div>
+
+    <div class="checklist">
+      <h3>Scaling Rules <span class="level-tag level-scaling">SCALING</span></h3>
+      <div class="check-item"><div class="check-box"></div> Test window: full 13 days before any kill/scale decisions</div>
+      <div class="check-item"><div class="check-box"></div> ROAS threshold confirmed: <strong>2.0&times;</strong> minimum to keep running</div>
+      <div class="check-item"><div class="check-box"></div> Test budget set correctly: <strong>S$10/ad/day</strong> (MYSG) or <strong>A$15/ad/day</strong> (AU)</div>
+      <div class="check-item"><div class="check-box"></div> Scale cap understood: <strong>5&times; test budget</strong> max per ad</div>
+      <div class="check-item"><div class="check-box"></div> Scale increment: <strong>+15% every 3 days</strong> (no bigger jumps)</div>
+      <div class="check-item"><div class="check-box"></div> Scale within original ad set only (no duplication)</div>
+      <div class="check-item"><div class="check-box"></div> Scaling kill rule: ROAS below 2.0&times; in <strong>both</strong> last 14 days AND last 7 days = kill ad</div>
+      <div class="check-item"><div class="check-box"></div> Rollback plan: revert to previous budget if ROAS drops</div>
+    </div>
+
+    <div class="checklist">
+      <h3>Naming Convention <span class="level-tag" style="background:#fff7ed;color:#ea580c;border:1px solid #fed7aa">NAMING</span></h3>
+      <div class="check-item"><div class="check-box"></div> Campaign name follows: <strong>{Market} - {CampaignID} - {Exp/Scale} - {Variable}</strong></div>
+      <div class="check-item"><div class="check-box"></div> Ad set name follows: <strong>{A/B} - {Description}</strong></div>
+      <div class="check-item"><div class="check-box"></div> Ad name follows: <strong>{AdID} - {CreatorCode} - {Format} - {Description}</strong></div>
+      <div class="check-item"><div class="check-box"></div> Campaign ID is unique and never reused (COLD001, WARM002, AC003, WB001, etc.)</div>
+    </div>
+
+    <div class="checklist">
+      <h3>Klaviyo &times; Meta Sync <span class="level-tag" style="background:#ecfdf5;color:#059669;border:1px solid #a7f3d0">RETENTION</span></h3>
+      <div class="check-item"><div class="check-box"></div> Klaviyo connected to Meta: Klaviyo &rarr; Integrations &rarr; Facebook Advertising &rarr; Connect</div>
+      <div class="check-item"><div class="check-box"></div> "CA Purchase 90d" custom audience created in Meta (for AC targeting)</div>
+      <div class="check-item"><div class="check-box"></div> "All Purchasers 180d" custom audience created in Meta (for Cold/Warm/Hot exclusions)</div>
+      <div class="check-item"><div class="check-box"></div> "WB (Win-Back)" audience created: All Purchasers 180d minus CA Purchase 90d</div>
+      <div class="check-item"><div class="check-box"></div> Audiences verified syncing in Meta Ads Manager &rarr; Audiences tab</div>
+      <div class="check-item"><div class="check-box"></div> AC campaigns: confirmed NO discount creative</div>
+      <div class="check-item"><div class="check-box"></div> WB campaigns: confirmed discount creative matches Klaviyo email offers</div>
+      <div class="check-item"><div class="check-box"></div> WB frequency cap set: 2-3x per week maximum</div>
+    </div>
+
+    <div style="text-align:center;margin:0 24px 24px">
+      <div class="reset-btn" id="reset-checklist">Reset All Checkboxes</div>
+    </div>
+
+    <div class="highlight-grid">
+      <div class="highlight-box red-box">
+        <h3>Never Do</h3>
+        <p>Never use CBO. Never turn on Audience Network. Never enable "limited spend on excluded." Never duplicate winners into new ad sets. Never split by device or OS. Never skip URL parameters on any ad. Never scale more than +15% at once.</p>
+      </div>
+      <div class="highlight-box teal-box">
+        <h3>Always Do</h3>
+        <p>Always use ABO. Always cascade exclusions: Cold excludes Warm + Hot + Purchasers. Warm excludes Hot + Purchasers. Hot excludes Purchasers. Always scale within the original ad set. Always evaluate ROAS per ad (not ad set). Always launch all ads together on Monday 00:01 AM. Always set URL parameters on every ad. Always wait 13 days before kill/scale decisions. Always reduce ad set budget immediately after killing ads. Always use 7-day click + 1-day view attribution.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="airda">Airda Group</span> &middot; SAF Meta Campaign Settings v3.0 &middot; MYSG &amp; AU<br>
+    Last revised by <strong style="color:#555">Caleb Wong</strong> &middot; 6 April 2026
+  </div>
+</div>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    document.getElementById('page-title').textContent = tab.dataset.title;
+    document.getElementById('page-subtitle').innerHTML = tab.dataset.subtitle;
+  });
+});
+
+// Interactive checklist
+(function() {
+  const STORAGE_KEY = 'saf-checklist-state';
+  const items = document.querySelectorAll('#tab-checklist .check-item');
+  const countEl = document.getElementById('checked-count');
+  const totalEl = document.getElementById('total-count');
+  const barEl = document.getElementById('progress-bar');
+
+  // Load saved state
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) {}
+
+  totalEl.textContent = items.length;
+
+  // Init each item
+  items.forEach((item, i) => {
+    const box = item.querySelector('.check-box');
+    box.innerHTML = '&#10003;';
+    if (saved[i]) item.classList.add('checked');
+
+    box.addEventListener('click', () => {
+      item.classList.toggle('checked');
+      saveState();
+      updateProgress();
+    });
+  });
+
+  function saveState() {
+    const state = {};
+    items.forEach((item, i) => {
+      if (item.classList.contains('checked')) state[i] = true;
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  function updateProgress() {
+    const checked = document.querySelectorAll('#tab-checklist .check-item.checked').length;
+    countEl.textContent = checked;
+    const pct = Math.round((checked / items.length) * 100);
+    barEl.style.width = pct + '%';
+    // Color shifts
+    if (pct === 100) { barEl.style.background = '#059669'; }
+    else if (pct > 50) { barEl.style.background = '#0d9488'; }
+    else { barEl.style.background = '#d97706'; }
+  }
+
+  updateProgress();
+
+  // Reset button
+  document.getElementById('reset-checklist').addEventListener('click', () => {
+    items.forEach(item => item.classList.remove('checked'));
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    updateProgress();
+  });
+})();
+</script>
+
+</body>
+</html>
